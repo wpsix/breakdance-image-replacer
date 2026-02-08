@@ -1,0 +1,271 @@
+/**
+ * Image Replace - Drag & Drop Styles
+ */
+
+/* Overlay - appended to body, absolute position */
+.image-replace-overlay {
+	position: absolute;
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 120, 200, 0.85);
+	z-index: 999999;
+	pointer-events: none;
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+.image-replace-overlay.visible {
+	display: flex;
+	pointer-events: auto;
+}
+
+.image-replace-overlay-icon {
+	width: 48px;
+	height: 48px;
+	margin-bottom: 8px;
+}
+
+.image-replace-overlay-icon svg {
+	width: 100%;
+	height: 100%;
+	fill: #fff;
+}
+
+.image-replace-overlay-text {
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+	text-align: center;
+	padding: 0 10px;
+}
+
+/* Loading state — small badge top-right, no dark background */
+.image-replace-overlay.uploading {
+	background: none;
+	width: auto !important;
+	height: auto !important;
+	align-items: flex-end;
+	justify-content: flex-start;
+	padding: 8px;
+	pointer-events: none;
+}
+
+.image-replace-overlay.uploading .image-replace-overlay-icon {
+	display: none;
+}
+
+.image-replace-spinner {
+	display: none;
+}
+
+/* Progress badge */
+.image-replace-progress-bar {
+	display: none;
+	width: 100%;
+	height: 4px;
+	background: rgba(255, 255, 255, 0.4);
+	border-radius: 0 0 6px 6px;
+	overflow: hidden;
+	margin: 0;
+}
+
+.image-replace-overlay.uploading .image-replace-progress-bar {
+	display: block;
+}
+
+.image-replace-progress-fill {
+	width: 0%;
+	height: 100%;
+	background: #fff;
+	border-radius: 0 0 6px 6px;
+	transition: width 0.2s ease;
+}
+
+.image-replace-overlay-badge {
+	display: none;
+	background: rgba(0, 0, 0, 0.7);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 6px 12px 2px;
+	border-radius: 6px 6px 0 0;
+	white-space: nowrap;
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+}
+
+.image-replace-overlay.uploading .image-replace-overlay-badge {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.image-replace-badge-spinner {
+	width: 12px;
+	height: 12px;
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: image-replace-spin 0.8s linear infinite;
+	flex-shrink: 0;
+}
+
+.image-replace-overlay.uploading .image-replace-overlay-text {
+	display: none;
+}
+
+.image-replace-overlay.error .image-replace-progress-fill {
+	background: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes image-replace-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Success state — badge style, no full overlay */
+.image-replace-overlay.success {
+	background: none;
+	width: auto !important;
+	height: auto !important;
+	align-items: flex-end;
+	justify-content: flex-start;
+	padding: 8px;
+	pointer-events: none;
+}
+
+.image-replace-overlay.success .image-replace-overlay-icon,
+.image-replace-overlay.success .image-replace-progress-bar,
+.image-replace-overlay.success .image-replace-overlay-text {
+	display: none;
+}
+
+.image-replace-overlay.success .image-replace-overlay-badge {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(0, 140, 60, 0.85);
+	padding: 6px 12px;
+	border-radius: 6px;
+	animation: image-replace-badge-in 0.25s ease;
+}
+
+.image-replace-overlay.success .image-replace-badge-spinner {
+	display: none;
+}
+
+.image-replace-overlay.success .image-replace-badge-icon {
+	display: block;
+}
+
+/* Error state — badge style, no full overlay */
+.image-replace-overlay.error {
+	background: none;
+	width: auto !important;
+	height: auto !important;
+	align-items: flex-end;
+	justify-content: flex-start;
+	padding: 8px;
+	pointer-events: none;
+}
+
+.image-replace-overlay.error .image-replace-overlay-icon,
+.image-replace-overlay.error .image-replace-progress-bar,
+.image-replace-overlay.error .image-replace-overlay-text {
+	display: none;
+}
+
+.image-replace-overlay.error .image-replace-overlay-badge {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(200, 40, 40, 0.85);
+	padding: 6px 12px;
+	border-radius: 6px;
+	animation: image-replace-badge-in 0.25s ease;
+}
+
+.image-replace-overlay.error .image-replace-badge-spinner {
+	display: none;
+}
+
+.image-replace-overlay.error .image-replace-badge-icon {
+	display: block;
+}
+
+/* Badge icons — hidden by default, shown per state */
+.image-replace-badge-icon {
+	display: none;
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+}
+
+.image-replace-badge-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+.image-replace-overlay.success .image-replace-icon-success {
+	display: block;
+}
+
+.image-replace-overlay.success .image-replace-icon-error {
+	display: none;
+}
+
+.image-replace-overlay.error .image-replace-icon-error {
+	display: block;
+}
+
+.image-replace-overlay.error .image-replace-icon-success {
+	display: none;
+}
+
+@keyframes image-replace-badge-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Toast notification */
+.image-replace-toast {
+	position: fixed;
+	bottom: 30px;
+	right: 30px;
+	padding: 12px 20px;
+	background: #1e1e1e;
+	color: #fff;
+	border-radius: 6px;
+	font-size: 14px;
+	z-index: 9999999;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+	animation: image-replace-toast-in 0.3s ease;
+}
+
+.image-replace-toast.success {
+	background: #00a050;
+}
+
+.image-replace-toast.error {
+	background: #c83232;
+}
+
+@keyframes image-replace-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
